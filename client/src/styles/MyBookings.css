@@ -1,0 +1,116 @@
+/* My Bookings Page */
+
+.my-booking-image {
+    width: 500px;
+    height: 260px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.my-booking-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.my-bookings {
+    min-height: 80vh;
+    padding: 40px 8%;
+    background: #f5f5f5;
+}
+
+.my-bookings h1 {
+    color: #171717;
+    margin-bottom: 30px;
+}
+
+.my-bookings-card {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.my-bookings-card:hover {
+    transform: translateY(-4px);
+}
+
+.my-booking-details {
+    flex: 1;
+}
+
+.my-booking-details h3 {
+    color: #171717;
+    margin-bottom: 12px;
+}
+
+.my-booking-details p {
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.booking-price {
+    color: #e63946 !important;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Booking status badges */
+
+.booking-status-badge {
+    display: inline-block;
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.booking-status-badge.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.booking-status-badge.confirmed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.booking-status-badge.completed {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.booking-status-badge.cancelled {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+@media (max-width: 768px) {
+    .my-booking-image {
+        width: 100%;
+        height: 200px;
+    }
+
+    .my-bookings {
+        padding: 30px 5%;
+    }
+
+    .my-bookings-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .my-booking-details h3 {
+        font-size: 19px;
+    }
+}

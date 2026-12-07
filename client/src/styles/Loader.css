@@ -1,0 +1,90 @@
+/* Loader */
+
+.loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #0b1019;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loader-hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-content {
+    width: 280px;
+    text-align: center;
+    animation: loaderEnter 0.8s ease;
+}
+
+.loader-content h1 {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: white;
+    margin-bottom: 12px;
+}
+
+.loader-content h1 span {
+    color: #e5ad50;
+}
+
+.loader-content p {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #aaa;
+    margin-bottom: 35px;
+}
+
+.loader-track {
+    width: 100%;
+    height: 3px;
+    background: #303642;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.loader-progress {
+    height: 100%;
+    width: 0;
+    background: #e5ad50;
+    box-shadow: 0 0 12px #e5ad50;
+    animation: loaderProgress 1.8s ease forwards;
+}
+
+.loader-text {
+    display: block;
+    margin-top: 18px;
+    color: #888;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+@keyframes loaderProgress {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes loaderEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

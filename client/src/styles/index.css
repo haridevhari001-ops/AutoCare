@@ -1,0 +1,23 @@
+/*
+  Import order matters: several selectors (.hero, .service-options, .booking-status, ...)
+  are defined more than once, so later files win exactly as they did in the single file.
+*/
+
+@import './global.css';
+@import './Home.css';
+@import './Navbar.css';
+@import './Hero.css';
+@import './ServiceOptions.css';
+@import './Services.css';
+@import './ServiceDetails.css';
+@import './BookingPopup.css';
+@import './About.css';
+@import './Contact.css';
+@import './Footer.css';
+@import './Auth.css';
+@import './AdminBookings.css';
+@import './AdminDashboard.css';
+@import './MyBookings.css';
+@import './Loader.css';
+@import './FindCenters.css';
+@import './AdminServiceCenters.css';

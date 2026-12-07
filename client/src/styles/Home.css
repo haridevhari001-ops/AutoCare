@@ -1,0 +1,115 @@
+/* Home page wrapper, shared section headings, CTA and scroll reveal */
+
+.home-page {
+    background: #f8f9fb;
+    color: #171717;
+    overflow: hidden;
+}
+
+.hero-tag,
+.section-tag {
+    color: #e5a93d;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+/* Section headings */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+    padding: 0 15px;
+}
+
+.section-heading h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 15px 0;
+    font-weight: 750;
+}
+
+.section-heading p {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Bottom CTA */
+
+.home-cta {
+    margin: 80px 8%;
+    padding: 70px 25px;
+    text-align: center;
+    background: #172438;
+    color: white;
+    border-radius: 12px;
+}
+
+.home-cta>span {
+    color: #e5a93d;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.home-cta h2 {
+    font-size: clamp(27px, 4vw, 40px);
+    margin: 20px 0;
+}
+
+.home-cta p {
+    color: #c6cbd2;
+    line-height: 1.7;
+}
+
+.home-cta a {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 25px;
+    border-radius: 5px;
+    background: #e5a93d;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.home-cta a:hover {
+    background: #ffc45c;
+    transform: translateY(-4px);
+}
+
+/* Scroll reveal effect */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+    transition-delay: var(--delay, 0ms);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 700px) {
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .home-cta {
+        margin: 50px 6%;
+        padding: 50px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

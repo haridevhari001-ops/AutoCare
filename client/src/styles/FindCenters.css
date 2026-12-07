@@ -1,0 +1,346 @@
+/* Find Service Centers */
+
+.find-centers {
+    padding: 60px 8%;
+    min-height: 70vh;
+}
+
+.find-centers h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.find-centers>p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.find-centers button {
+    padding: 12px 22px;
+    background: #111;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 10px 0;
+}
+
+.find-centers form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.find-centers input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+}
+
+.centers-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.center-card {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.center-type {
+    font-size: 12px;
+    font-weight: bold;
+    color: #777;
+    letter-spacing: 1px;
+}
+
+.center-card h2 {
+    margin: 12px 0;
+}
+
+.center-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.center-services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.center-services span {
+    background: #f1f1f1;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.directions-button {
+    display: inline-block;
+    background: #111;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.directions-button:hover {
+    background: #333;
+}
+
+@media (max-width: 768px) {
+    .find-centers {
+        padding: 35px 5%;
+    }
+
+    .centers-container {
+        grid-template-columns: 1fr;
+    }
+
+    .find-centers form {
+        flex-direction: column;
+    }
+
+    .find-centers input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* Service Center Booking Form */
+
+.booking-form-container {
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.booking-form-container h2 {
+    margin-bottom: 12px;
+}
+
+.booking-form-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.booking-form-container label {
+    font-weight: 600;
+}
+
+.booking-form-container select,
+.booking-form-container input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.booking-form-container button {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.booking-form-container button[type="button"] {
+    background: #777;
+}
+
+.booking-image-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #f1f2f4;
+    border-radius: 8px;
+    color: #555;
+}
+
+.booking-image-placeholder span {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.booking-image-placeholder p {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Improved Service Centre and Booking Layout */
+
+.centers-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(360px, 0.8fr);
+    align-items: start;
+    gap: 25px;
+}
+
+.center-card {
+    grid-column: 1;
+}
+
+.booking-form-container {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 28px;
+    box-sizing: border-box;
+}
+
+.booking-form-container textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+.booking-form-container h3 {
+    margin-top: 12px;
+    margin-bottom: 5px;
+}
+
+@media (max-width: 900px) {
+    .centers-container {
+        grid-template-columns: 1fr;
+    }
+
+    .center-card,
+    .booking-form-container {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .booking-form-container {
+        margin-top: 10px;
+    }
+}
+
+/* Login Required Popup */
+
+.login-popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    padding: 20px;
+}
+
+.login-popup {
+    width: 100%;
+    max-width: 420px;
+    background: #171717;
+    padding: 35px 28px;
+    border-radius: 18px;
+    text-align: center;
+    border: 1px solid #333;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+    animation: loginPopupShow 0.3s ease;
+}
+
+.login-popup-icon {
+    width: 65px;
+    height: 65px;
+    background: rgba(230, 57, 70, 0.15);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+    font-size: 28px;
+}
+
+.login-popup h2 {
+    color: #fff;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.login-popup p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.login-popup-btn,
+.register-popup-btn {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 12px;
+    transition: 0.3s ease;
+    box-sizing: border-box;
+}
+
+.login-popup-btn {
+    background: #e63946;
+    color: #fff;
+}
+
+.login-popup-btn:hover {
+    background: #c92e3a;
+}
+
+.register-popup-btn {
+    background: #292929;
+    color: #fff;
+    border: 1px solid #444;
+}
+
+.register-popup-btn:hover {
+    background: #383838;
+}
+
+.close-login-popup {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.close-login-popup:hover {
+    color: #fff;
+}
+
+@keyframes loginPopupShow {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
