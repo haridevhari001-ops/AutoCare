@@ -1,7 +1,22 @@
 import { useState, useEffect } from "react";
 import API from "../api/axios";
 import { Link } from 'react-router-dom'
-import { FiClipboard,FiArrowUpRight,FiMapPin } from "react-icons/fi";
+import { FiClipboard, FiArrowUpRight, FiMapPin } from "react-icons/fi";
+import {
+    PieChart,
+    Pie,
+    Cell,
+    Tooltip,
+    Legend,
+    ResponsiveContainer,
+    BarChart,
+    Bar,
+    XAxis,
+    YAxis,
+    LineChart,
+    Line,
+    CartesianGrid
+} from 'recharts';
 
 function AdminDashboard() {
     const [totalServices, setTotalServices] = useState(0);
@@ -10,6 +25,7 @@ function AdminDashboard() {
 
     const [bookingStats, setBookingStats] = useState({ pending: 0, confirmed: 0, completed: 0, cancelled: 0 });
     const [recentBookings, setRecentBookings] = useState([]);
+    const [allBookings, setAllBookings] = useState([]);
 
     useEffect(() => {
         const fetchServices = async () => {
@@ -56,6 +72,8 @@ function AdminDashboard() {
                 setTotalBooking(response.data.totalBookings);
 
                 const bookings = response.data.bookings;
+                setAllBookings(bookings);
+
                 setRecentBookings(bookings.slice(0, 5));
                 setBookingStats({
                     pending: bookings.filter(b => b.status === 'Pending').length,
@@ -70,6 +88,40 @@ function AdminDashboard() {
         };
         fetchBooking();
     }, []);
+    const chartData = [
+        { name: 'Pending', value: bookingStats.pending },
+        { name: 'Confirmed', value: bookingStats.confirmed },
+        { name: 'Completed', value: bookingStats.completed },
+        { name: 'Cancelled', value: bookingStats.cancelled }
+    ];
+
+    const COLORS = ['#F59E0B', '#3B82F6', '#10B981', '#EF4444'];
+    const monthlyData = Array.from({ length: 6 }, (_, index) => {
+        const date = new Date();
+        date.setMonth(date.getMonth() - (5 - index));
+
+        const month = date.getMonth();
+        const year = date.getFullYear();
+
+        const count = allBookings.filter((booking) => {
+            const bookingDate = new Date(booking.createdAt);
+
+            return (
+                bookingDate.getMonth() === month &&
+                bookingDate.getFullYear() === year
+            );
+        }).length;
+
+        return {
+            month: date.toLocaleString('en-IN', { month: 'short' }),
+            bookings: count
+        };
+
+
+    });
+    const bookingTrend = monthlyData.map((item) => ({
+        bookings: item.bookings
+    }));
     return (
         <div className="admin-dashboard">
 
@@ -81,18 +133,104 @@ function AdminDashboard() {
                 <div className="dashboard-card">
                     <h3>Total Services</h3>
                     <h1>{totalServices}</h1>
+
+                    <ResponsiveContainer width="100%" height={50}>
+                        <LineChart data={bookingTrend}>
+                            <Line
+                                type="monotone"
+                                dataKey="bookings"
+                                stroke="#10B981"
+                                strokeWidth={3}
+                                dot={false}
+                            />
+                        </LineChart>
+                    </ResponsiveContainer>
                 </div>
 
                 <div className="dashboard-card">
                     <h3>Total Customers</h3>
                     <h1>{totalCustomers}</h1>
+
+                    <ResponsiveContainer width="100%" height={50}>
+                        <LineChart data={bookingTrend}>
+                            <Line
+                                type="monotone"
+                                dataKey="bookings"
+                                stroke="#F59E0B"
+                                strokeWidth={3}
+                                dot={false}
+                            />
+                        </LineChart>
+                    </ResponsiveContainer>
                 </div>
 
                 <div className="dashboard-card">
                     <h3>Total Bookings</h3>
                     <h1>{totalBookings}</h1>
+
+                    <ResponsiveContainer width="100%" height={50}>
+                        <LineChart data={bookingTrend}>
+                            <Line
+                                type="monotone"
+                                dataKey="bookings"
+                                stroke="#3B82F6"
+                                strokeWidth={3}
+                                dot={false}
+                            />
+                        </LineChart>
+                    </ResponsiveContainer>
+
+                    <small>Last 6 months</small>
                 </div>
 
+            </div>
+            <div className="dashboard-chart">
+                <h2>Booking Status Overview</h2>
+
+                <ResponsiveContainer width="100%" height={300}>
+                    <PieChart>
+                        <Pie
+                            data={chartData}
+                            cx="50%"
+                            cy="50%"
+                            innerRadius={70}
+                            outerRadius={110}
+                            paddingAngle={4}
+                            dataKey="value"
+                            nameKey="name"
+                        >
+                            {chartData.map((entry, index) => (
+                                <Cell
+                                    key={`cell-${index}`}
+                                    fill={COLORS[index]}
+                                />
+                            ))}
+                        </Pie>
+
+                        <Tooltip />
+                        <Legend />
+                    </PieChart>
+                </ResponsiveContainer>
+            </div>
+            <div className="dashboard-chart">
+                <h2>Monthly Bookings</h2>
+
+                <ResponsiveContainer width="100%" height={300}>
+                    <BarChart data={monthlyData}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="month" />
+                        <YAxis allowDecimals={false} />
+                        <Tooltip />
+                        <Legend />
+
+                        <Bar
+                            dataKey="bookings"
+                            fill="#3B82F6"
+                            name="Bookings"
+                            radius={[6, 6, 0, 0]}
+                        />
+                    </BarChart>
+                </ResponsiveContainer>
             </div>
             <div className="recent-bookings">
                 <h2>Recent Bookings</h2>

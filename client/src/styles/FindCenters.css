@@ -344,3 +344,19 @@
         transform: scale(1);
     }
 }
+
+.booking-success-alert {
+    position: fixed;
+    top: 90px;
+    right: 25px;
+    background: #16a34a;
+    color: white;
+    padding: 16px 24px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+}

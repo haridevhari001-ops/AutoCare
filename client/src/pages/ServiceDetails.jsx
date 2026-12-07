@@ -1,9 +1,10 @@
 import React from 'react'
 import { useEffect, useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import API from '../api/axios'
 
 function ServiceDetails() {
+    const navigate = useNavigate();
     const { id } = useParams();
     const [services, setServices] = useState(null);
     const [bookingDate, setBookingDate] = useState('');
@@ -45,11 +46,6 @@ function ServiceDetails() {
             return;
         }
 
-        if (!bookingDate) {
-            setError('Please select a booking date.');
-            return;
-        }
-
         if (
             !customerPhone.trim() ||
             !carBrand.trim() ||
@@ -62,12 +58,6 @@ function ServiceDetails() {
 
         try {
             setBookingLoading(true);
-
-
-            if (!token) {
-                setError('Please login to book a service.');
-                return;
-            }
 
             const response = await API.post(
                 '/bookings',
@@ -82,15 +72,14 @@ function ServiceDetails() {
                     },
                     instructions
                 },
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
+                { headers: { Authorization: `Bearer ${token}` } }
             );
 
             setMessage(response.data.message);
-            setShowPopup(true);
+
+            setTimeout(() => {
+                navigate('/my-bookings');
+            }, 1000);
 
             setBookingDate('');
             setCustomerPhone('');
@@ -98,7 +87,6 @@ function ServiceDetails() {
             setCarModel('');
             setRegistrationNumber('');
             setInstructions('');
-
         } catch (error) {
             setError(
                 error.response?.data?.message || 'Booking failed. Please try again.'
@@ -149,9 +137,14 @@ function ServiceDetails() {
                 {/* Service Image */}
                 <div className="details-image">
                     {services.image ? (
-                        <img src={services.image} alt={services.name} />
+                        <img
+                            src={services.image}
+                            alt={services.name}
+                        />
                     ) : (
-                        <p>Image not available</p>
+                        <div className="service-image-placeholder">
+                            🚗 AutoCare
+                        </div>
                     )}
                 </div>
 
@@ -169,8 +162,7 @@ function ServiceDetails() {
                     <div className="details-info">
                         <div>
                             <span>Service Price</span>
-                            <h2>₹{services.price.toLocaleString('en-IN')}</h2>
-                        </div>
+                            <h2>₹{Number(services.price || 0).toLocaleString('en-IN')}</h2>                        </div>
 
                         <div>
                             <span>Duration</span>

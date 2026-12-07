@@ -1,5 +1,5 @@
-import mongoose from 'mongoose';
 
+import mongoose from 'mongoose';
 
 const serviceSchema = new mongoose.Schema({
     name: {
@@ -14,6 +14,13 @@ const serviceSchema = new mongoose.Schema({
         type: String,
         required: true,
         enum: [
+            // General Car Services
+            'Periodic Service',
+            'Engine Oil Change',
+            'Brake Service',
+            'AC Service',
+
+            // Detailing and Protection
             'ppf',
             'Ceramic Coating',
             'Car Wrapping',
@@ -41,10 +48,10 @@ const serviceSchema = new mongoose.Schema({
         type: Boolean,
         default: true
     }
-},
-    {
-        timestamps: true
-    });
+}, {
+    timestamps: true
+});
+
 const Service = mongoose.model('Service', serviceSchema);
 
-export default Service
+export default Service;

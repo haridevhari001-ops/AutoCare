@@ -238,3 +238,17 @@
         flex-direction: column;
     }
 }
+
+.dashboard-chart {
+    background: #ffffff;
+    padding: 25px;
+    margin: 30px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-chart h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+    color: #1f2937;
+}

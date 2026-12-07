@@ -16,6 +16,7 @@ import AdminBooking from './pages/AdminBooking';
 import MyBookings from './pages/MyBookings';
 import Loader from './components/Loader';
 import FindCenters from './pages/FindCenters';
+import AdminServices from './pages/AdminServices';
 
 function App() {
   return (
@@ -67,6 +68,14 @@ function App() {
             <AdminServiceCenters />
           </ProtectedRoute>
         } />
+        <Route
+          path="/admin-services"
+          element={
+            <ProtectedRoute>
+              <AdminServices />
+            </ProtectedRoute>
+          }
+        />
 
       </Routes>
       <Footer />

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
 import API from '../api/axios';
+import { useSearchParams, useNavigate } from 'react-router-dom';
 
 function FindCenters() {
     const [searchParams] = useSearchParams();
@@ -11,6 +11,7 @@ function FindCenters() {
     const [centers, setCenters] = useState([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
+    const navigate = useNavigate();
 
     const [selectedCenter, setSelectedCenter] = useState(null);
     const [selectedService, setSelectedService] = useState('');
@@ -124,9 +125,11 @@ function FindCenters() {
                     Authorization: `Bearer ${token}`
                 }
             });
+            setBookingMessage('Booking request submitted successfully!');
 
-            setBookingMessage(response.data.message);
-            // alert(response.data.message);
+            setTimeout(() => {
+                navigate('/my-bookings');
+            }, 2000);
 
             setSelectedCenter(null);
             setSelectedService('');
@@ -237,7 +240,7 @@ function FindCenters() {
                                 placeholder="Enter your phone number"
                                 value={customerPhone}
                                 onChange={(e) => setCustomerPhone(e.target.value)}
-                                pattern="[+]?[0-9 -]{7,15}"
+                                pattern="[+]?[0-9\x20\x2d]{7,15}"
                                 required
                             />
 
@@ -322,6 +325,12 @@ function FindCenters() {
                     <p>No service centers found yet.</p>
                 )}
             </div>
+            {bookingMessage && (
+                <div className="booking-success-alert">
+                    <span>✓</span>
+                    {bookingMessage}
+                </div>
+            )}
             {showLoginPopup && (
                 <div className="login-popup-overlay">
                     <div className="login-popup">
