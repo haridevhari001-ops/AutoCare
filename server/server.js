@@ -39,7 +39,13 @@ const PORT = process.env.PORT || 5000;
 const startServer = async () => {
     try {
         await connectDB();
-
+        
+        app.get('/', (req, res) => {
+            res.status(200).json({
+                message: 'Welcome to AutoCare API',
+                status: 'Server is running successfully'
+            });
+        });
         app.listen(PORT, () => {
             console.log(`AutoCare Server running on port ${PORT}`);
         });
