@@ -28,10 +28,17 @@ function FindCenters() {
         ? 'Find General Car Service Centers'
         : 'Find Detailing Centers';
 
+
     const searchNearby = async (latitude, longitude) => {
         try {
             setLoading(true);
             setError('');
+
+            console.log('Sending location:', {
+                latitude,
+                longitude,
+                providerType
+            });
 
             const response = await API.get('/service-centers/nearby', {
                 params: {
@@ -41,13 +48,28 @@ function FindCenters() {
                 }
             });
 
-            setCenters(response.data.serviceCenters);
+            console.log('Nearby API response:', response.data);
+
+            setCenters(response.data.serviceCenters || []);
+
         } catch (error) {
-            setError('Unable to find nearby service centers.');
+            console.error(
+                'Nearby search failed:',
+                error.response?.data || error.message
+            );
+
+            setError(
+                error.response?.data?.message ||
+                'Unable to find nearby service centers.'
+            );
+
+            setCenters([]);
         } finally {
             setLoading(false);
         }
     };
+
+
 
     const handleLocationSearch = () => {
         if (!navigator.geolocation) {
@@ -55,15 +77,46 @@ function FindCenters() {
             return;
         }
 
+        setLoading(true);
+        setError('');
+
         navigator.geolocation.getCurrentPosition(
             (position) => {
-                searchNearby(
-                    position.coords.latitude,
-                    position.coords.longitude
-                );
+                const latitude = position.coords.latitude;
+                const longitude = position.coords.longitude;
+
+                console.log('Current location:', latitude, longitude);
+
+                searchNearby(latitude, longitude);
             },
-            () => {
-                setError('Location access denied. Please search manually.');
+
+            (error) => {
+                setLoading(false);
+
+                console.error('Geolocation error:', error.code, error.message);
+
+                switch (error.code) {
+                    case 1:
+                        setError('Location permission denied. Please allow location access.');
+                        break;
+
+                    case 2:
+                        setError('Unable to detect your current location.');
+                        break;
+
+                    case 3:
+                        setError('Location request timed out. Please try again.');
+                        break;
+
+                    default:
+                        setError('Something went wrong while detecting your location.');
+                }
+            },
+
+            {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 0
             }
         );
     };

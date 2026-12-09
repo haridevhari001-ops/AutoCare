@@ -151,7 +151,7 @@ export const getNearbyServiceCenters = async (req, res) => {
                             Number(latitude)
                         ]
                     },
-                    $maxDistance: 25000
+                    $maxDistance: 50000
                 }
             }
         };
@@ -171,10 +171,12 @@ export const getNearbyServiceCenters = async (req, res) => {
             serviceCenters
         });
     } catch (error) {
+        console.error('Nearby Service Centers Error:', error);
+
         res.status(500).json({
             message: 'Failed to find nearby service centers',
             error: error.message
-        })
+        });
     }
 }
 
